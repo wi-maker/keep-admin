@@ -187,7 +187,7 @@
             </div>
           </div>
         </div>
-        <button onclick="location.href='../index.html'"
+        <button onclick="goToMainApp()"
           class="text-sm text-gray-600 hover:text-keep-dark font-medium flex items-center gap-2">
           <i class="fas fa-arrow-left"></i> Back to App
         </button>
@@ -354,6 +354,9 @@
     const USE_MOCK_DATA = false;  // CHANGED: Use real API
     const API_BASE_URL = 'https://keep-production-7d09.up.railway.app/api/v1';
 
+    // Main App URL - Where users log in (Update this to your main app domain)
+    const MAIN_APP_URL = 'https://app.onkeep.co';
+
     // Supabase Configuration (same as main app)
     const SUPABASE_URL = 'https://obrguyijeairiokbnyzv.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9icmd1eWlqZWFpcmlva2JueXp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgzMDE0NDcsImV4cCI6MjA4Mzg3NzQ0N30.0h32ecqonTVbleN-CrXe9JR6Zc6epPnsHuVTEbcR-HE';
@@ -402,7 +405,11 @@
       if (supabaseClient) {
         supabaseClient.auth.signOut();
       }
-      window.location.href = 'index.html';
+      window.location.href = MAIN_APP_URL;
+    }
+
+    function goToMainApp() {
+      window.location.href = MAIN_APP_URL;
     }
 
     // Check admin access on page load
@@ -423,7 +430,7 @@
               You need to log in first to access the admin dashboard. 
               Please sign in via the main app, then return here.
             </p>
-            <a href="index.html" class="px-6 py-3 bg-keep-dark text-white rounded-xl font-semibold hover:bg-keep-green transition-colors">
+            <a href="${MAIN_APP_URL}" class="px-6 py-3 bg-keep-dark text-white rounded-xl font-semibold hover:bg-keep-green transition-colors">
               <i class="fas fa-sign-in-alt mr-2"></i>Go to Login
             </a>
           </div>
@@ -448,7 +455,7 @@
                 Your account does not have admin privileges. 
                 Contact the system administrator to request access.
               </p>
-              <a href="index.html" class="px-6 py-3 bg-gray-600 text-white rounded-xl font-semibold hover:bg-gray-700 transition-colors">
+              <a href="${MAIN_APP_URL}" class="px-6 py-3 bg-gray-600 text-white rounded-xl font-semibold hover:bg-gray-700 transition-colors">
                 <i class="fas fa-arrow-left mr-2"></i>Back to App
               </a>
             </div>
@@ -543,7 +550,7 @@
         const token = await getAuthToken();
         if (!token) {
           console.warn('No auth token found');
-          window.location.href = 'index.html';
+          window.location.href = MAIN_APP_URL;
           return null;
         }
 
@@ -567,7 +574,7 @@
         // Handle 403 Forbidden (not admin)
         if (response.status === 403) {
           alert('Access Denied: Admin privileges required.');
-          window.location.href = 'index.html';
+          window.location.href = MAIN_APP_URL;
           return null;
         }
 
@@ -616,7 +623,7 @@
 
         if (response.status === 403) {
           alert('Access Denied: Admin privileges required.');
-          window.location.href = 'index.html';
+          window.location.href = MAIN_APP_URL;
           return null;
         }
 
